@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="description" content="2027 – THE NEXT CHAPTER. Pengalaman visual interaktif perayaan pergantian tahun dari 2026 menuju 2027." />
+  <meta name="theme-color" content="#030612" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Welcome 2027" />
+
+  <title>2027 – THE NEXT CHAPTER</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg" />
+  <link rel="apple-touch-icon" href="assets/icon-192.png" />
+
+  <!-- Google Fonts with graceful offline system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@300;400;500;600;700;800&family=Orbitron:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="stage-ready mobile-frame-mode">
+  <!-- Desktop View Mode Switcher (only visible on desktop screens > 640px) -->
+  <div class="desktop-toolbar" aria-label="Tampilan Layar">
+    <span class="desktop-toolbar-badge">📱 2026 → 2027</span>
+    <button id="view-mode-btn" class="desktop-mode-btn" type="button" title="Ganti antara tampilan HP dan layar penuh">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 3 21 3 21 9"></polyline>
+        <polyline points="9 21 3 21 3 15"></polyline>
+        <line x1="21" y1="3" x2="14" y2="10"></line>
+        <line x1="3" y1="21" x2="10" y2="14"></line>
+      </svg>
+      <span id="view-mode-label">Layar Penuh</span>
+    </button>
+  </div>
+
+  <!-- Device Stage (centers smartphone frame on desktop, full-bleed on actual phones) -->
+  <div class="device-stage">
+    <div id="app-shell" class="app-shell">
+      <!-- Subtle Smartphone Dynamic Island (visible only in desktop phone-frame mode) -->
+      <div class="phone-notch" aria-hidden="true">
+        <span class="phone-speaker"></span>
+        <span class="phone-camera"></span>
+      </div>
+
+      <!-- Background Animated Canvas Layers inside App Shell -->
+      <div class="scene-backdrop" aria-hidden="true">
+        <div class="nebula-layer"></div>
+        <canvas id="sky-canvas"></canvas>
+        <canvas id="fireworks-canvas"></canvas>
+        <canvas id="city-canvas"></canvas>
+        <div class="vignette-overlay"></div>
+      </div>
+
+      <!-- Opening Animation Overlay (2026 -> 1 · 2 · 3 -> 2027) -->
+      <section id="opening-overlay" class="opening-overlay is-hidden" aria-label="Animasi Pergantian Tahun 2026 ke 2027">
+        <canvas id="opening-canvas" aria-hidden="true"></canvas>
+
+        <div class="opening-content">
+          <p id="opening-kicker" class="opening-kicker">GOODBYE 2026</p>
+
+          <div id="opening-year-stage" class="opening-year-stage" aria-live="polite">
+            <span class="opening-prefix">202</span>
+            <span class="opening-morph-slot">
+              <span id="digit-six" class="morph-digit digit-six">6</span>
+              <span id="digit-seven" class="morph-digit digit-seven">7</span>
+              <span id="morph-flare" class="morph-flare" aria-hidden="true"></span>
+            </span>
+          </div>
+
+          <div id="opening-counter" class="opening-counter" aria-live="assertive">
+            <span id="opening-count-num" class="opening-count-num"></span>
+          </div>
+
+          <p id="opening-subtitle" class="opening-subtitle">BERSIAP MENUJU 2027...</p>
+
+          <div class="opening-progress-track" aria-hidden="true">
+            <div id="opening-progress-bar" class="opening-progress-bar"></div>
+          </div>
+        </div>
+
+        <button id="skip-intro-btn" class="ghost-pill skip-intro-btn" type="button" aria-label="Lewati animasi pembukaan">
+          <span>Lewati Intro</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="13 17 18 12 13 7"></polyline>
+            <polyline points="6 17 11 12 6 7"></polyline>
+          </svg>
+        </button>
+      </section>
+
+      <!-- Minimal Top Bar (tanpa menu) -->
+      <header class="app-topbar" role="banner">
+        <div class="topbar-brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div class="brand-meta">
+            <span class="brand-title">2026 → 2027</span>
+            <span id="live-clock-pill" class="brand-clock">00:00</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="replay-intro-btn" class="icon-pill-btn" type="button" title="Putar Ulang 2026 → 2027" aria-label="Putar Ulang Intro">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+          </button>
+
+          <button id="finale-btn" class="icon-pill-btn" type="button" title="Luncurkan Kembang Api" aria-label="Luncurkan Kembang Api">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+            </svg>
+          </button>
+
+          <button
+            id="music-toggle-btn"
+            class="music-pill-btn"
+            type="button"
+            aria-pressed="false"
+            title="Aktifkan/Matikan Musik Latar Original (Web Audio API)"
+          >
+            <span class="eq-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <span id="music-label" class="music-pill-label">Off</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Clean Single-Screen New Year Celebration Stage (tanpa tab / tanpa menu) -->
+      <main id="app-screens" class="app-screens" role="main">
+        <section id="tab-home" class="app-screen is-active" aria-label="Perayaan 2026 ke 2027">
+          <div class="screen-scroll home-scroll clean-home-scroll">
+            <!-- Hero 3D Glowing 2026 -> 2027 Transition Display -->
+            <div class="hero-section">
+              <div class="era-tag">
+                <span class="era-line"></span>
+                <span id="hero-era-label">GOODBYE 2026</span>
+                <span class="era-line"></span>
+              </div>
+
+              <div id="hero-3d-card" class="hero-3d-card">
+                <div class="year-glow-halo" aria-hidden="true"></div>
+                <h1 id="hero-year-3d" class="year-3d is-2026" aria-label="2026 menuju 2027">
+                  <span class="year-digit">2</span><span class="year-digit">0</span><span class="year-digit">2</span><span class="hero-morph-slot"><span id="hero-digit-six" class="hero-morph-digit hero-digit-six">6</span><span id="hero-digit-seven" class="hero-morph-digit hero-digit-seven">7</span><span id="hero-morph-flare" class="hero-morph-flare" aria-hidden="true"></span></span>
+                </h1>
+              </div>
+
+              <div class="chapter-title-wrap">
+                <span class="diamond-accent" aria-hidden="true"></span>
+                <h2 id="hero-chapter-title" class="chapter-title">MENUJU TAHUN BARU 2027</h2>
+                <span class="diamond-accent" aria-hidden="true"></span>
+              </div>
+            </div>
+
+            <!-- Countdown Module -->
+            <div class="countdown-section" aria-label="Hitung Mundur Menuju 2027">
+              <div class="countdown-header">
+                <span id="countdown-status-badge" class="status-badge">
+                  <span class="status-pulse"></span>
+                  <span id="countdown-status-text">2026 → TAHUN BARU 2027</span>
+                </span>
+
+                <button id="demo-countdown-btn" class="demo-pill" type="button">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                  </svg>
+                  <span id="demo-countdown-label">Demo 10s</span>
+                </button>
+              </div>
+
+              <div class="countdown-grid" role="timer" aria-live="off">
+                <div class="time-card">
+                  <div class="time-card-inner">
+                    <span id="cd-days" class="time-value">00</span>
+                    <span class="time-label">Days</span>
+                    <span class="time-sublabel">Hari</span>
+                  </div>
+                </div>
+
+                <div class="time-card">
+                  <div class="time-card-inner">
+                    <span id="cd-hours" class="time-value">00</span>
+                    <span class="time-label">Hours</span>
+                    <span class="time-sublabel">Jam</span>
+                  </div>
+                </div>
+
+                <div class="time-card">
+                  <div class="time-card-inner">
+                    <span id="cd-minutes" class="time-value">00</span>
+                    <span class="time-label">Minutes</span>
+                    <span class="time-sublabel">Menit</span>
+                  </div>
+                </div>
+
+                <div class="time-card">
+                  <div class="time-card-inner">
+                    <span id="cd-seconds" class="time-value">00</span>
+                    <span class="time-label">Seconds</span>
+                    <span class="time-sublabel">Detik</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Main New Year Message Card -->
+            <div class="message-card">
+              <div class="message-shimmer" aria-hidden="true"></div>
+              <div class="quote-ornament" aria-hidden="true">✦</div>
+              <p class="message-kicker-prev">GOODBYE 2026</p>
+              <p class="message-headline-next">WELCOME 2027</p>
+              <div class="message-divider" aria-hidden="true"></div>
+              <p class="message-tagline-next">&ldquo;Goodbye 2026, Thank You for Everything.&rdquo;</p>
+              <p class="message-tagline-sub">&ldquo;Welcome 2027, A New Chapter Begins.&rdquo;</p>
+            </div>
+
+            <p class="tap-sky-hint">✨ Sentuh langit malam untuk meluncurkan kembang api</p>
+          </div>
+        </section>
+      </main>
+
+      <!-- Floating Toast Notification -->
+      <div id="app-toast" class="app-toast clean-toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Classic Modular Scripts -->
+  <script src="js/audio.js" defer></script>
+  <script src="js/sky.js" defer></script>
+  <script src="js/fireworks.js" defer></script>
+  <script src="js/opening.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "2027-the-next-chapter",
+  "version": "1.0.0",
+  "description": "2027 – THE NEXT CHAPTER interactive New Year celebration web app (2026 -> 2027)",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
