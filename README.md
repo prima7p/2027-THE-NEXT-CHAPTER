@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✨ 2027 – THE NEXT CHAPTER
+# ✨ 2027 THE NEXT CHAPTER
 
 **Website Interaktif Perayaan Pergantian Tahun dari 2026 Menuju 2027**
 
@@ -16,8 +16,8 @@
 
 <br />
 
-*"Goodbye 2026, Thank You for Everything."*  
-*"Welcome 2027, A New Chapter Begins."*
+*"Goodbye 2026 Thank You for Everything."*  
+*"Welcome 2027 A New Chapter Begins."*
 
 </div>
 
